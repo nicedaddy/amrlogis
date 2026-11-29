@@ -744,7 +744,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 
   var inClaude = !!(window.claude && typeof window.claude.use === 'function');
   function ready() { clearTimeout(waitTimer); root.classList.remove('st-wait'); }
-  fetch('site.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) {
+  /* A saved index.html carries its edits inside; then a site.json left beside
+   * it on a web server must not override them. */
+  var hasEmbedded = embedded && typeof embedded === 'object' && Object.keys(embedded).length > 0;
+  (hasEmbedded && !inClaude ? Promise.resolve(null) : fetch('site.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })).then(function (j) {
     if (j && typeof j === 'object' && Object.keys(j).length) { state = normalize(j); applyAll(); savedState = JSON.parse(JSON.stringify(state)); }
     ready();
   });
