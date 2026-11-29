@@ -1,0 +1,31 @@
+{
+  "_안내": "홈페이지의 어느 자리에 어떤 유튜브 영상을 넣을지 정하는 파일입니다. \"youtube\" 값을 유튜브 주소(youtube.com/watch?v=…, youtu.be/…)나 퍼가기 코드로 바꾸면 됩니다. 값을 \"\"로 비우면 동영상 대신 사진이 나옵니다. 왼쪽의 이름은 바꾸지 마세요.",
+  "platform": {
+    "where": "플랫폼 소개 사진 자리",
+    "youtube": "https://www.youtube.com/watch?v=367eKXS6nm8"
+  },
+  "site-1": {
+    "where": "운영 현장 왼쪽 (의약품 도매 물류센터)",
+    "youtube": "https://www.youtube.com/watch?v=_5ZD6GKbfq4"
+  },
+  "site-2": {
+    "where": "운영 현장 오른쪽 (식료품 물류센터)",
+    "youtube": "https://www.youtube.com/watch?v=KAa5bezanOs"
+  },
+  "case-1": {
+    "where": "적용 사례 1 (왼쪽 위)",
+    "youtube": "https://www.youtube.com/watch?v=UiFnP9NQCdk"
+  },
+  "case-2": {
+    "where": "적용 사례 2 (오른쪽 위)",
+    "youtube": "https://www.youtube.com/watch?v=IDh27EZ1L-0"
+  },
+  "case-3": {
+    "where": "적용 사례 3 (왼쪽 아래)",
+    "youtube": "https://www.youtube.com/watch?v=RJdIoDprLbA"
+  },
+  "case-4": {
+    "where": "적용 사례 4 (오른쪽 아래)",
+    "youtube": "https://www.youtube.com/watch?v=cVfGBgBUKtE"
+  }
+}
