@@ -254,7 +254,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 .fr-size { position: absolute; right: 6px; bottom: 6px; padding: 2px 6px; border-radius: 4px; background: rgba(15, 42, 82, .85); color: #fff; font-family: var(--f-mono); font-size: 11px; pointer-events: none; }
 .pic.fr .fr-tools button, .pic.fr .fr-tools label { padding: 4px 6px; font-size: 11px; }
 /* video in place of a picture */
-.yt { position: absolute; inset: 0; z-index: 2; background: #000; }
+.yt { position: absolute; inset: 0; z-index: 2; }
 .yt iframe { width: 100%; height: 100%; border: 0; display: block; }
 .yt:has(.yt-link) { background: transparent; }
 .yt-link { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: #fff; text-decoration: none; background: rgba(8, 16, 30, .28); }
@@ -262,7 +262,8 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 .yt-play { width: 60px; height: 42px; border-radius: 12px; background: #e62117; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
 .yt-cap { font-size: 13px; font-weight: 500; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
 .yt-lab { font-size: 13px; font-weight: 500; }
-.yt-form input { font: inherit; font-size: 14px; width: min(560px, 80vw); padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.yt-form input, .yt-form textarea { font: inherit; font-size: 14px; width: min(560px, 80vw); padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.yt-form textarea { resize: vertical; font-family: var(--f-mono); font-size: 12px; line-height: 1.5; }
 .cr-help.err { color: var(--pending); }
 .cr-back { position: fixed; inset: 0; z-index: 120; background: rgba(8, 16, 30, .62); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .cr-box { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; max-width: 100%; max-height: 100%; overflow: auto; box-shadow: 0 12px 40px rgba(0, 0, 0, .3); font-family: var(--f-body); }
@@ -655,6 +656,11 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
    * embedded) the picture stays as a cover with a link that opens YouTube. */
   function ytId(u) {
     u = String(u || '').trim();
+    /* YouTube's "Embed" code (<iframe … src="https://www.youtube.com/embed/ID?si=…">):
+     * only the video id is taken from it; the pasted markup is never used. */
+    var src = u.match(/<iframe[^>]*\ssrc\s*=\s*["']([^"']+)["']/i);
+    if (src) u = src[1].replace(/&amp;/g, '&');
+    if (/^\/\//.test(u)) u = 'https:' + u;
     if (/^[\w-]{11}$/.test(u)) return u;
     try {
       var x = new URL(u), h = x.hostname.replace(/^(www|m|music)\./, '');
@@ -666,6 +672,18 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     } catch (e) {}
     return null;
   }
+  /* The video always plays embedded in the page. Where the page is not allowed
+   * to embed other sites (the claude.ai preview blocks it), the browser reports
+   * the block and the frame switches to a cover with a YouTube link. */
+  var embedBlocked = false;
+  document.addEventListener('securitypolicyviolation', function (e) {
+    if (embedBlocked || !/youtube/i.test(String(e.blockedURI || ''))) return;
+    embedBlocked = true;
+    Object.keys(frames).forEach(function (k) {
+      var old = frames[k].querySelector(':scope > .yt');
+      if (old) { old.remove(); applyImg(k); }
+    });
+  });
   function applyVideo(fr, img, s) {
     var id = typeof s.yt === 'string' && /^[\w-]{11}$/.test(s.yt) ? s.yt : null;
     var old = fr.querySelector(':scope > .yt');
@@ -676,26 +694,25 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     var box = document.createElement('div');
     box.className = 'yt'; box.setAttribute('data-yt', id);
     var label = PAGE_EN ? 'Play video' : '동영상 재생';
-    if (IN_CLAUDE) {
+    if (embedBlocked) {
       var a = document.createElement('a');
       a.className = 'yt-link'; a.href = 'https://www.youtube.com/watch?v=' + id; a.target = '_blank'; a.rel = 'noopener';
       a.setAttribute('aria-label', label + ' (YouTube)');
       a.innerHTML = '<span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt-cap">' + (PAGE_EN ? 'Watch on YouTube' : 'YouTube에서 보기') + '</span>';
       box.appendChild(a);
-      img.style.visibility = '';
     } else {
       var f = document.createElement('iframe');
       /* autoplay: browsers only start a video by itself when it is muted; the
        * viewer can turn the sound on in the player. It loops like a showcase. */
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&rel=0&playsinline=1&modestbranding=1';
+      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&rel=0&playsinline=1';
       f.title = label;
       f.loading = 'lazy';
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       f.allowFullscreen = true;
       f.referrerPolicy = 'strict-origin-when-cross-origin';
       box.appendChild(f);
-      img.style.visibility = 'hidden';
     }
+    img.style.visibility = '';
     fr.insertBefore(box, fr.querySelector(':scope > .fr-ui'));
   }
   function applyImg(k) {
@@ -855,13 +872,14 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     dlg.className = 'cr-back'; dlg.setAttribute('data-noncommentable', '');
     dlg.innerHTML = '<form class="cr-box yt-form" role="dialog" aria-modal="true" aria-labelledby="yt-title">' +
       '<div class="cr-head"><b id="yt-title">유튜브 동영상 연결</b></div>' +
-      '<label for="yt-url" class="yt-lab">유튜브 영상 주소</label>' +
-      '<input id="yt-url" type="text" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=… 또는 https://youtu.be/…">' +
+      '<label for="yt-url" class="yt-lab">유튜브 영상 주소 또는 퍼가기(임베드) 코드</label>' +
+      '<textarea id="yt-url" rows="3" autocomplete="off" spellcheck="false" placeholder="https://youtu.be/… 또는 유튜브 [공유 → 퍼가기]에서 복사한 &lt;iframe …&gt; 코드"></textarea>' +
       '<p class="cr-help" id="yt-msg">사진 자리에 동영상이 들어갑니다. 공개 홈페이지에서는 그 자리에서 재생되고, claude.ai 미리보기에서는 사진 위에 \'YouTube에서 보기\' 버튼으로 보입니다. 사진은 동영상을 해제하면 다시 나옵니다.</p>' +
       '<div class="cr-foot"><div class="cr-acts">' + (cur ? '<button type="button" id="yt-off">동영상 해제</button>' : '') + '</div>' +
       '<div class="cr-acts"><button type="button" id="yt-cancel">취소</button><button type="submit" class="primary">연결</button></div></div></form>';
     document.body.appendChild(dlg);
     var input = dlg.querySelector('#yt-url'), msg = dlg.querySelector('#yt-msg');
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); dlg.querySelector('form').requestSubmit(); } });
     if (cur) input.value = 'https://www.youtube.com/watch?v=' + cur;
     function close() { document.removeEventListener('keydown', onKey); dlg.remove(); }
     function onKey(e) { if (e.key === 'Escape') close(); }
@@ -875,7 +893,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     dlg.querySelector('form').addEventListener('submit', function (e) {
       e.preventDefault();
       var id = ytId(input.value);
-      if (!id) { msg.textContent = '유튜브 영상 주소를 알아볼 수 없습니다. 영상 페이지의 주소나 공유 버튼으로 복사한 주소(youtu.be/…)를 붙여 넣어 주세요.'; msg.classList.add('err'); input.focus(); return; }
+      if (!id) { msg.textContent = '유튜브 영상을 알아볼 수 없습니다. 영상 주소, 공유 버튼으로 복사한 주소(youtu.be/…), 또는 [공유 → 퍼가기]의 <iframe> 코드를 그대로 붙여 넣어 주세요.'; msg.classList.add('err'); input.focus(); return; }
       set(id);
     });
     dlg.querySelector('#yt-cancel').addEventListener('click', close);
