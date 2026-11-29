@@ -148,6 +148,9 @@ section.band.alt { background: var(--mist); }
 .card h3 { font-family: var(--f-mono); font-size: 24px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 .card p { font-size: 15px; color: var(--muted); }
 .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.card .more { align-self: flex-start; margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 600; color: var(--signal); text-decoration: none; }
+.card .tags + .more { margin-top: 0; }
+.card .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .card .tags span { font-family: var(--f-mono); font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 4px; background: var(--mist); color: var(--ink); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
@@ -373,10 +376,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <div class="idx" aria-hidden="true">02</div>
     </div>
     <div class="cards c4">
-      <article class="card"><div class="img"><img src="img/s100a.webp" alt="S100A" width="340" height="272" loading="lazy"></div><div class="body"><div class="kind">오더피킹 · 컴팩트</div><h3>S100A</h3><p>3단 선반과 작업자 스테이션을 소형 베이스에 올린 기본형. 좁은 통로 피킹.</p><div class="tags"><span>80 kg</span><span>1.2 m/s</span></div></div></article>
-      <article class="card"><div class="img"><img src="img/s200a.jpg" alt="S200A" width="945" height="972" loading="lazy"></div><div class="body"><div class="kind">오더피킹 · 의약품</div><h3>S200A</h3><p>3단 × 3칸 9박스, 박스별 계량·바코드·RFID 검증. 의약품 도매 물류센터 운영 중.</p><div class="tags"><span>100 kg</span><span>9 박스</span></div></div></article>
-      <article class="card"><div class="img"><img src="img/s250a.jpg" alt="S250A" width="1063" height="972" loading="lazy"></div><div class="body"><div class="kind">오더피킹 · 확장 베이스</div><h3>S250A</h3><p>선반 전폭을 받치는 확장 베이스로 최대 150 kg. 의약품·F&amp;B·화장품.</p><div class="tags"><span>150 kg</span><span>1.2 m/s</span></div></div></article>
-      <article class="card"><div class="img"><img src="img/s100l.webp" alt="S100L" width="340" height="255" loading="lazy"></div><div class="body"><div class="kind">박스 리프트 · 공정 이송</div><h3>S100L</h3><p>스테이션 하부로 진입해 상판을 100 mm 들어 박스·토트를 주고받는 무선충전 AMR.</p><div class="tags"><span>리프트 100 mm</span><span>1.7 m/s</span></div></div></article>
+      <article class="card"><div class="img"><img src="img/s100a.webp" alt="S100A" width="340" height="272" loading="lazy"></div><div class="body"><div class="kind">오더피킹 · 컴팩트</div><h3>S100A</h3><p>3단 선반과 작업자 스테이션을 소형 베이스에 올린 기본형. 좁은 통로 피킹.</p><div class="tags"><span>80 kg</span><span>1.2 m/s</span></div><a class="more" href="s100a.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s200a.jpg" alt="S200A" width="945" height="972" loading="lazy"></div><div class="body"><div class="kind">오더피킹 · 의약품</div><h3>S200A</h3><p>3단 × 3칸 9박스, 박스별 계량·바코드·RFID 검증. 의약품 도매 물류센터 운영 중.</p><div class="tags"><span>100 kg</span><span>9 박스</span></div><a class="more" href="s200a.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s250a.jpg" alt="S250A" width="1063" height="972" loading="lazy"></div><div class="body"><div class="kind">오더피킹 · 확장 베이스</div><h3>S250A</h3><p>선반 전폭을 받치는 확장 베이스로 최대 150 kg. 의약품·F&amp;B·화장품.</p><div class="tags"><span>150 kg</span><span>1.2 m/s</span></div><a class="more" href="s250a.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s100l.webp" alt="S100L" width="340" height="255" loading="lazy"></div><div class="body"><div class="kind">박스 리프트 · 공정 이송</div><h3>S100L</h3><p>스테이션 하부로 진입해 상판을 100 mm 들어 박스·토트를 주고받는 무선충전 AMR.</p><div class="tags"><span>리프트 100 mm</span><span>1.7 m/s</span></div><a class="more" href="s100l.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
     </div>
     <div class="points">
       <div class="feat"><h3>작업자 스테이션</h3><p>터치스크린으로 AMR PharmOMS 화면을 공유하고, 핸드 스캐너로 상품을 검수합니다.</p></div>
@@ -401,12 +404,12 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <div class="idx" aria-hidden="true">03</div>
     </div>
     <div class="cards c3">
-      <article class="card"><div class="img"><img src="img/s300l.webp" alt="S300L" width="462" height="258" loading="lazy"></div><div class="body"><div class="kind">리프트</div><h3>S300L</h3><p>100 mm 상판 리프트로 랙·카트 하부에 진입해 최대 200 kg을 들어 운반.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300r.jpg" alt="S300R" width="1400" height="766" loading="lazy"></div><div class="body"><div class="kind">평판 플랫폼</div><h3>S300R</h3><p>타공 마운팅 플레이트 상판. 대차 프레임, 선반, 별도 상부 모듈을 결합.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300c.webp" alt="S300C" width="462" height="260" loading="lazy"></div><div class="body"><div class="kind">컨베이어</div><h3>S300C</h3><p>롤러 컨베이어 상판으로 컨베이어 라인·스테이션과 박스·토트를 자동 교환.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300rca.webp" alt="S300RCA" width="462" height="288" loading="lazy"></div><div class="body"><div class="kind">협동로봇 + AI 비전</div><h3>S300RCA</h3><p>Doosan A0912, FAIRINO FR5·FR10·FR16 중 선택 탑재. 이동형 정밀 피킹.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300rm.webp" alt="S300R-AMMR" width="462" height="365" loading="lazy"></div><div class="body"><div class="kind">모바일 매니퓰레이터</div><h3>S300R-AMMR</h3><p>6축 협동로봇과 엔드이펙터 3D 카메라로 이동하며 피킹·머신 텐딩.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300rh.jpg" alt="S300R-Humanoid" width="1134" height="993" loading="lazy"></div><div class="body"><div class="kind">듀얼 암 휴머노이드</div><h3>S300R-Humanoid</h3><p>7축 듀얼 암과 로봇 핸드를 1,200 mm 리프트에 장착. 사람의 작업대에서 양손 작업.</p></div></article>
+      <article class="card"><div class="img"><img src="img/s300l.webp" alt="S300L" width="462" height="258" loading="lazy"></div><div class="body"><div class="kind">리프트</div><h3>S300L</h3><p>100 mm 상판 리프트로 랙·카트 하부에 진입해 최대 200 kg을 들어 운반.</p><a class="more" href="s300l.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300r.jpg" alt="S300R" width="1400" height="766" loading="lazy"></div><div class="body"><div class="kind">평판 플랫폼</div><h3>S300R</h3><p>타공 마운팅 플레이트 상판. 대차 프레임, 선반, 별도 상부 모듈을 결합.</p><a class="more" href="s300r.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300c.webp" alt="S300C" width="462" height="260" loading="lazy"></div><div class="body"><div class="kind">컨베이어</div><h3>S300C</h3><p>롤러 컨베이어 상판으로 컨베이어 라인·스테이션과 박스·토트를 자동 교환.</p><a class="more" href="s300c.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300rca.webp" alt="S300RCA" width="462" height="288" loading="lazy"></div><div class="body"><div class="kind">협동로봇 + AI 비전</div><h3>S300RCA</h3><p>Doosan A0912, FAIRINO FR5·FR10·FR16 중 선택 탑재. 이동형 정밀 피킹.</p><a class="more" href="s300rca.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300rm.webp" alt="S300R-AMMR" width="462" height="365" loading="lazy"></div><div class="body"><div class="kind">모바일 매니퓰레이터</div><h3>S300R-AMMR</h3><p>6축 협동로봇과 엔드이펙터 3D 카메라로 이동하며 피킹·머신 텐딩.</p><a class="more" href="s300r-ammr.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300rh.jpg" alt="S300R-Humanoid" width="1134" height="993" loading="lazy"></div><div class="body"><div class="kind">듀얼 암 휴머노이드</div><h3>S300R-Humanoid</h3><p>7축 듀얼 암과 로봇 핸드를 1,200 mm 리프트에 장착. 사람의 작업대에서 양손 작업.</p><a class="more" href="s300r-humanoid.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
     </div>
 
     <div class="flow">
@@ -545,12 +548,18 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   var pristine = '<!doctype html>\n' + root.outerHTML;   /* standalone export source, before any change */
   var IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
   var PAGE_EN = (document.querySelector('a.lang') || {}).hreflang === 'ko';   /* the English page links to Korean */
+  /* Per-page files. The home page keeps its edits in site.json and its videos in
+   * videos.json; a product page sets window.SITE_CFG = { state: 's100l.json', videos: null, self: 's100l.html' }. */
+  var CFG = window.SITE_CFG || {};
+  var STATE_FILE = CFG.state || 'site.json';
+  var VIDEOS_FILE = 'videos' in CFG ? CFG.videos : 'videos.json';
+  var SELF = CFG.self || 'index.html';
   root.classList.add('st-wait');
   var waitTimer = setTimeout(function () { root.classList.remove('st-wait'); }, 1500);
 
   /* ---- menu + spec tabs ---- */
   var top = document.getElementById('top'), menuBtn = document.getElementById('menu-btn');
-  menuBtn.addEventListener('click', function () {
+  if (menuBtn) menuBtn.addEventListener('click', function () {
     var open = top.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
@@ -558,10 +567,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   document.querySelectorAll('#nav a').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (editing) { e.preventDefault(); return; }
-      top.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+      if (top) top.classList.remove('open'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     });
   });
-  document.querySelectorAll('.hero-groups a, .brand, .lang').forEach(function (a) { a.addEventListener('click', function (e) { if (editing) e.preventDefault(); }); });
+  document.querySelectorAll('.hero-groups a, .brand, .lang, .card .more, .models a, .crumb a, .other, .spec-links a, .contact a.btn, .top .cta').forEach(function (a) { a.addEventListener('click', function (e) { if (editing) e.preventDefault(); }); });
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function selectTab(t) {
     tabs.forEach(function (x) {
@@ -828,8 +837,8 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   /* A saved index.html carries its edits inside; then a site.json left beside
    * it on a web server must not override them. */
   var hasEmbedded = embedded && typeof embedded === 'object' && Object.keys(embedded).length > 0;
-  var siteP = hasEmbedded && !inClaude ? Promise.resolve(null) : fetch('site.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-  var videosP = fetch('videos.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var siteP = hasEmbedded && !inClaude ? Promise.resolve(null) : fetch(STATE_FILE, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var videosP = VIDEOS_FILE ? fetch(VIDEOS_FILE, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
   Promise.all([siteP, videosP]).then(function (res) {
     var j = res[0];
     if (j && typeof j === 'object' && Object.keys(j).length) { state = normalize(j); savedState = JSON.parse(JSON.stringify(state)); }
@@ -975,10 +984,12 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     document.addEventListener('keydown', onKey);
     function set(id) {
       var s = Object.assign({}, state.images[k]);
-      delete s.yt;                                   /* the video lives in videos.json */
+      if (VIDEOS_FILE) {
+        delete s.yt;                                 /* the video lives in videos.json */
+        videos[slotOf[k]] = id || '';
+        videosDirty = true;
+      } else if (id) { if (id === defaultYt[k]) delete s.yt; else s.yt = id; } else if (defaultYt[k]) s.yt = ''; else delete s.yt;
       if (Object.keys(s).length) state.images[k] = s; else delete state.images[k];
-      videos[slotOf[k]] = id || '';
-      videosDirty = true;
       applyImg(k); markDirty(); close();
     }
     dlg.querySelector('form').addEventListener('submit', function (e) {
@@ -1182,11 +1193,11 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     $('ed-toggle').hidden = on;
     $('ed-save').hidden = !on; $('ed-cancel').hidden = !on; $('ed-help').hidden = !on;
     $('ed-export').hidden = !on || !inClaude || !downloads;
-    $('ed-save').textContent = inClaude ? '저장' : 'index.html로 저장';
+    $('ed-save').textContent = inClaude ? '저장' : SELF + '로 저장';
     $('ed-save').disabled = inClaude && !dirty;
     if (!on) status('');
   }
-  $('ed-toggle').addEventListener('click', function () { setEditing(true); status(inClaude ? '편집 중입니다.' : '편집 중입니다. 다 고친 뒤 index.html로 저장해 웹서버에 올리세요.'); });
+  $('ed-toggle').addEventListener('click', function () { setEditing(true); status(inClaude ? '편집 중입니다.' : '편집 중입니다. 다 고친 뒤 ' + SELF + '로 저장해 웹서버에 올리세요.'); });
   $('ed-cancel').addEventListener('click', function () {
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     state = normalize(savedState); videos = JSON.parse(JSON.stringify(savedVideos)); videosDirty = false;
@@ -1215,7 +1226,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   }
   function sourceText() {
     if (!inClaude) return Promise.resolve(pristine);
-    return fetch('index.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); });
+    return fetch(SELF, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); });
   }
   function buildStandalone() {
     return Promise.all([sourceText(), inlineUploads(state)]).then(function (v) {
@@ -1230,21 +1241,21 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     status('파일을 만드는 중…');
     buildStandalone().then(function (html) {
       if (inClaude) {
-        return downloads.save({ filename: 'index.html', data: new Blob([html], { type: 'text/html' }) }).then(function () {
-          status('index.html을 받았습니다. 압축 파일의 index.html과 바꿔 올리세요.');
+        return downloads.save({ filename: SELF, data: new Blob([html], { type: 'text/html' }) }).then(function () {
+          status(SELF + '을 받았습니다. 압축 파일의 같은 이름 파일과 바꿔 올리세요.');
         }, function (err) { status(err && err.code === 'declined' ? '받기를 취소했습니다.' : '파일을 받을 수 없습니다.', err && err.code !== 'declined'); });
       }
       var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'index.html';
+      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = SELF;
       document.body.appendChild(a); a.click(); a.remove();
-      var vids = videosDirty;
+      var vids = videosDirty && !!VIDEOS_FILE;
       if (vids) setTimeout(function () {
         var b = document.createElement('a');
         b.href = URL.createObjectURL(new Blob([videosFile()], { type: 'application/json' })); b.download = 'videos.json';
         document.body.appendChild(b); b.click(); b.remove();
       }, 400);
       dirty = false; videosDirty = false; savedState = JSON.parse(JSON.stringify(state)); savedVideos = JSON.parse(JSON.stringify(videos));
-      status(vids ? 'index.html과 videos.json을 저장했습니다. 웹서버의 두 파일을 바꾸면 반영됩니다.' : 'index.html을 저장했습니다. 웹서버의 index.html과 바꾸면 반영됩니다.');
+      status(vids ? SELF + '과 videos.json을 저장했습니다. 웹서버의 두 파일을 바꾸면 반영됩니다.' : SELF + '을 저장했습니다. 웹서버의 같은 이름 파일과 바꾸면 반영됩니다.');
     }).catch(function () { status('파일을 만들지 못했습니다. 페이지를 새로 고친 뒤 다시 해 보세요.', true); });
   }
   $('ed-export').addEventListener('click', downloadStandalone);
@@ -1254,8 +1265,8 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     if (!inClaude) { downloadStandalone(); return; }
     if (saving || !dirty) return;
     saving = true; $('ed-save').disabled = true; status('저장하는 중…');
-    var files = { 'site.json': { content: stateJSON(state), contentType: 'application/json' } };
-    if (videosDirty) files['videos.json'] = { content: videosFile(), contentType: 'application/json' };
+    var files = {}; files[STATE_FILE] = { content: stateJSON(state), contentType: 'application/json' };
+    if (videosDirty && VIDEOS_FILE) files[VIDEOS_FILE] = { content: videosFile(), contentType: 'application/json' };
     Object.keys(pending).forEach(function (p) {
       if (JSON.stringify(state.images).indexOf('"' + p + '"') >= 0) files[p] = pending[p];
     });
