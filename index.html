@@ -1,6 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>AMR Labs 제품소개</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="canonical" href="https://www.amrlogis.co.kr/">
+<link rel="alternate" hreflang="ko" href="https://www.amrlogis.co.kr/">
+<link rel="alternate" hreflang="en" href="https://www.amrlogis.com/">
+<link rel="alternate" hreflang="x-default" href="https://www.amrlogis.com/">
 <meta name="description" content="에이엠알랩스 자율주행 AMR 라인업 — 오더피킹 AMR S100A·S200A·S250A, 박스 리프트 AMR S100L, S300 플랫폼 시리즈와 통합 관제 AMR LogisRMS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,10 +72,13 @@ p { margin: 0; }
 .nav a:hover { color: var(--ink); background: var(--mist); }
 .nav a.cta { color: #fff; background: var(--signal); margin-left: 8px; }
 .nav a.cta:hover { background: #255fc4; color: #fff; }
-.menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.lang { order: 3; margin-left: 12px; flex: 0 0 auto; font-family: var(--f-mono); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-decoration: none; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.lang:hover { border-color: var(--signal); color: var(--signal); }
+.menu-btn { order: 4; display: none; margin-left: auto; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
 .menu-btn span { display: block; width: 18px; height: 2px; background: currentColor; margin: 4px auto; transition: transform .2s; }
 @media (max-width: 860px) {
-  .menu-btn { display: block; }
+  .menu-btn { display: block; margin-left: 8px; }
+  .lang { margin-left: auto; }
   .nav { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
   .nav a { padding: 12px; font-size: 16px; }
   .nav a.cta { margin: 8px 0 0; text-align: center; }
@@ -280,6 +287,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <a href="#specs">제원 비교</a>
       <a href="#contact" class="cta">도입 문의</a>
     </nav>
+    <a class="lang" href="https://www.amrlogis.com/" hreflang="en" lang="en" data-noedit aria-label="English website">EN</a>
   </div>
 </header>
 
@@ -507,7 +515,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       top.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
     });
   });
-  document.querySelectorAll('.hero-groups a, .brand').forEach(function (a) { a.addEventListener('click', function (e) { if (editing) e.preventDefault(); }); });
+  document.querySelectorAll('.hero-groups a, .brand, .lang').forEach(function (a) { a.addEventListener('click', function (e) { if (editing) e.preventDefault(); }); });
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function selectTab(t) {
     tabs.forEach(function (x) {
@@ -540,7 +548,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   var texts = [], defaults = {};
   scope.forEach(function (sc) {
     sc.querySelectorAll('*').forEach(function (el) {
-      if (SKIP.test(el.tagName) || el.closest('svg, button')) return;
+      if (SKIP.test(el.tagName) || el.closest('svg, button, [data-noedit]')) return;
       for (var c = el.firstElementChild; c; c = c.nextElementSibling) if (c.tagName !== 'BR') return;
       if (!el.textContent.trim()) return;
       var k = 't' + texts.length;
