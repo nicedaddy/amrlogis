@@ -228,6 +228,23 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 .sw-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
 .sw-links .more { font-size: 14px; font-weight: 600; color: var(--signal); text-decoration: none; }
 .sw-links .more:hover { text-decoration: underline; }
+.swgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .swgrid { grid-template-columns: 1fr; } }
+.swc { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--signal); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+.swc.soon { border-top-color: #8698b3; }
+.swc .ph { aspect-ratio: 16 / 10; background: var(--studio); overflow: hidden; border-bottom: 1px solid var(--line); }
+.swc .ph img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+.swc .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1 1 auto; }
+.swc .kind { font-size: 13px; font-weight: 600; color: var(--signal); }
+.swc h3 { font-family: var(--f-mono); font-size: 24px; font-weight: 600; margin-top: 4px; }
+.swc .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.swc p.d { font-size: 15px; color: var(--muted); margin-top: 12px; }
+.swc ul { margin: 12px 0 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
+.swc .more { margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 600; color: var(--signal); text-decoration: none; }
+.swc .more:hover { text-decoration: underline; }
+.swc .tag { margin-top: auto; padding-top: 16px; font-size: 13px; font-weight: 600; color: #b45309; }
+.swflow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 24px; font-size: 14px; color: var(--muted); }
+.swflow b { color: var(--ink); font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
 /* ---- in-page editor (shown only to people who can edit) ---- */
 .st-wait body > header, .st-wait body > main, .st-wait body > footer { visibility: hidden; }
 .ed-bar { position: fixed; z-index: 90; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: calc(100vw - 32px); padding: 8px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(15, 42, 82, .18); font-family: var(--f-body); font-size: 14px; }
@@ -315,6 +332,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <a href="#lineup">오더피킹·리프트</a>
       <a href="#s300">S300 시리즈</a>
       <a href="#specs">제원 비교</a>
+      <a href="#software" data-noedit>소프트웨어</a>
       <a href="#cases" data-noedit>적용 사례</a>
       <a href="#contact" class="cta">도입 문의</a>
     </nav>
@@ -498,7 +516,26 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   </div>
 </section>
 
-<section class="band" id="cases">
+<section class="band" id="software">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">소프트웨어</div>
+        <h2>AMR Logis 소프트웨어</h2>
+        <p class="sec-intro">로봇 관제 i-RMS, 오더피킹 작업 i-OMS, 창고 관리 i-WMS가 주문 데이터에서 출고까지 하나의 흐름으로 이어집니다.</p>
+      </div>
+      <div class="idx" aria-hidden="true">05</div>
+    </div>
+    <div class="swgrid">
+      <article class="swc"><div class="ph"><img src="img/sw/rms-monitor.webp" alt="i-RMS 화면" width="1600" height="1000" loading="lazy"></div><div class="body"><div class="kind">로봇 관제 시스템</div><h3>i-RMS</h3><div class="sub">Robot Management System</div><p class="d">웹 브라우저에서 여러 대의 로봇과 설비를 한 화면으로 관제하고, 주문을 로봇 작업으로 배정합니다.</p><ul><li>실시간 2D 모니터링 · 3D 뷰어</li><li>맵 디자이너 · 스테이션 설계</li><li>주문 · 플랜 · 상품 관리</li><li>대시보드 · 시뮬레이션</li></ul><a class="more" href="i-rms.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="swc"><div class="ph"><img src="img/sw/oms-pick.webp" alt="i-OMS 화면" width="1600" height="1000" loading="lazy"></div><div class="body"><div class="kind">오더피킹 작업 시스템</div><h3>i-OMS</h3><div class="sub">Order Management System</div><p class="d">로봇에 탑재된 터치 화면에서 무엇을 어디에 담을지 안내하고, 바코드와 무게로 검수합니다.</p><ul><li>최대 9개 바구니 동시 피킹</li><li>박스 · 상품 바코드 스캔</li><li>바구니별 무게 검수</li><li>다음 로케이션 자동 이동</li></ul><a class="more" href="i-oms.html" data-noedit>자세히 보기 <span aria-hidden="true">→</span></a></div></article>
+      <article class="swc soon"><div class="ph"><img src="img/sw/wms-ph.webp" alt="i-WMS 화면" width="1600" height="1000" loading="lazy"></div><div class="body"><div class="kind">창고 관리 시스템</div><h3>i-WMS</h3><div class="sub">Warehouse Management System</div><p class="d">입고 · 보관 · 재고 · 출고 데이터를 관리하고 주문과 상품 정보를 i-RMS에 연동합니다.</p><ul><li>상품 · 로케이션 · 재고 관리</li><li>주문 수집 · 출고 지시</li><li>i-RMS · i-OMS 연동</li></ul><div class="tag">상세 자료 준비 중</div></div></article>
+    </div>
+    <div class="swflow"><b>주문·상품 데이터</b> <span aria-hidden="true">→</span> <b>i-RMS 주문 배정·경로 계획</b> <span aria-hidden="true">→</span> <b>AMR + i-OMS 피킹·검수</b> <span aria-hidden="true">→</span> <b>포장·출고</b></div>
+  </div>
+</section>
+
+<section class="band alt" id="cases">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -506,7 +543,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
         <h2>현장에서 운행 중인 모습</h2>
         <p class="sec-intro">오더피킹, 박스 이송, 컨베이어 연계 작업을 영상으로 확인하세요.</p>
       </div>
-      <div class="idx" aria-hidden="true">05</div>
+      <div class="idx" aria-hidden="true">06</div>
     </div>
     <div class="cases">
       <figure class="case"><div class="ph case-ph"><img data-slot="case-1" src="img/site-s200a.webp" alt="의약품 유통 물류센터 · 오더피킹" data-yt="qxyVpqGHPWA" width="1200" height="675" loading="lazy"></div><figcaption><b>의약품 유통 물류센터 · 오더피킹</b><span>작업자와 오더피킹 AMR이 함께 주문별 피킹과 검수를 진행합니다.</span></figcaption></figure>
